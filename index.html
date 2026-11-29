@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South Point Ward Bulletin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE reverent, calm, a little warm: a Sunday program, not an app
+   IDEA the folded cardstock sacrament meeting program, reset as one phone-friendly page
+   PICTURE a winter-dusk scene: Idaho mountains, pines, a brick chapel with lit windows, soft snowfall
+   COLOUR dusk indigo field, snow white, plum accent for hymn numbers, warm window gold
+   TYPE Cormorant Garamond for titles and hymn numbers + Source Sans 3 for text
+   LAYOUT title on the sky, scene band, then program left / announcements right; phone stacks program first */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#13141d);--ink:light-dark(#1f2030,#ecebf3);--mute:light-dark(#5d5b6e,#a9a7bb);--line:light-dark(#e7e3ec,#2a2a3a);--panel:light-dark(#f6f3f8,#1b1c28);--acc:light-dark(#6b3a6e,#e5b3c9);--sky:#3a4180}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+.sky{background:linear-gradient(180deg,#3a4180 0%,#3a4180 22%,#7d6a9e 62%,#c3879f 92%)}
+.top{background:transparent;color:#fff;padding:clamp(24px,4vw,44px) max(5vw,16px) 0}
+.top .in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 32px}
+h1{font:700 clamp(36px,6vw,52px)/1.05 "Cormorant Garamond",Georgia,serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.sub{margin:6px 0 0;color:#dcdcf3;font-size:17px}
+.when{text-align:right;color:#fff}
+.when b{display:block;font:600 24px/1.2 "Cormorant Garamond",Georgia,serif}
+.when span{color:#dcdcf3}
+.scene{display:block;width:100%;height:clamp(150px,21.7vw,360px);background:transparent}
+.nav{display:flex;gap:6px;overflow-x:auto;max-width:1100px;margin:0 auto;padding:12px max(5vw,16px) 0}
+.nav a{flex:none;color:var(--acc);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:var(--panel);outline:2px solid var(--acc);outline-offset:1px}
+.wrap{max-width:1100px;margin:0 auto;padding:clamp(20px,3vw,40px) max(5vw,16px);display:grid;gap:clamp(28px,4vw,56px)}
+@media(min-width:860px){.wrap{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+h2{font:700 32px/1.1 "Cormorant Garamond",Georgia,serif;letter-spacing:-.01em;margin:0 0 6px}
+.verse{color:var(--mute);font-style:italic;margin:0 0 14px;max-width:60ch}
+.prog{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.k{color:var(--mute);font-size:15px}
+.v{font-weight:600}
+.v small{display:block;font-weight:400;color:var(--mute);font-size:15px}
+.hy{display:flex;align-items:baseline;gap:12px}
+.num{font:700 30px/1 "Cormorant Garamond",Georgia,serif;color:var(--acc);white-space:nowrap}
+.div{padding:18px 0;border-bottom:1px solid var(--line);text-align:center;font:600 21px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.div small{display:block;font:400 15px/1.4 "Source Sans 3",sans-serif;color:var(--mute);margin-top:4px}
+aside{display:grid;gap:28px;align-content:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ann{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.ann b{display:block}
+.ann p{margin:2px 0 0;color:var(--mute);font-size:16px}
+.pcw{padding:12px 0;border-top:1px solid var(--line)}
+.pcw:first-child{border-top:0;padding-top:0}
+.pcw h3{margin:0 0 6px;font:700 22px/1.2 "Cormorant Garamond",Georgia,serif;color:var(--acc)}
+.pcw dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:2px 12px;margin:0}
+.pcw dt{color:var(--mute);font-size:15px}
+.pcw dd{margin:0;font-weight:600}
+.pcw p{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:16px}
+.cal{list-style:none;margin:0;padding:0}
+.cal li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.cal li:first-child{border-top:0}
+.d{font:700 22px/1.1 "Cormorant Garamond",Georgia,serif;color:var(--acc);white-space:nowrap}
+.d small{display:block;font:400 13px/1.3 "Source Sans 3",sans-serif;color:var(--mute)}
+.lower{background:var(--panel);border-top:1px solid var(--line)}
+.lower .in{max-width:1100px;margin:0 auto;padding:clamp(24px,3vw,44px) max(5vw,16px);display:grid;gap:32px}
+@media(min-width:760px){.lower .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.cls{list-style:none;margin:0;padding:0}
+.cls li{padding:10px 0;border-top:1px solid var(--line)}
+.cls b{display:block}
+.cls span{color:var(--mute);font-size:16px}
+.lead{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:4px 20px}
+.lead li{padding:8px 0;border-top:1px solid var(--line)}
+.lead span{display:block;color:var(--mute);font-size:15px}
+.lead a{color:var(--ink);white-space:nowrap}
+footer{max-width:1100px;margin:0 auto;padding:20px max(5vw,16px) 36px;color:var(--mute);font-size:14px}
+@media(max-width:600px){.row{grid-template-columns:7em minmax(0,1fr);gap:2px 12px}.when{text-align:left}.num{font-size:26px}}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(270px)}}
+@media(prefers-reduced-motion:reduce){.flake{animation:none}}
+</style>
+</head>
+<body>
+<div class="sky">
+<header class="top">
+  <div class="in">
+    <div>
+      <h1 id="ward"></h1>
+      <p class="sub" id="stake"></p>
+    </div>
+    <div class="when"><b id="date"></b><span id="time"></span></div>
+  </div>
+</header>
+<svg class="scene" id="scene" viewBox="0 0 1200 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</div>
+
+<nav class="nav" aria-label="Sections">
+  <a href="#program">Program</a><a href="#news">Announcements</a><a href="#primary">Primary Corner</a><a href="#info">General info</a><a href="#classes">Missionaries</a><a href="#leaders">Ward leadership</a>
+</nav>
+
+<main class="wrap">
+  <section id="program">
+    <h2>Sacrament meeting</h2>
+    <p class="verse" id="verse"></p>
+    <ol class="prog" id="prog"></ol>
+  </section>
+  <aside>
+    <section class="card" id="news"><h2>Announcements</h2><ul class="ann" id="ann"></ul></section>
+    <section class="card" id="primary"><h2>Primary Corner</h2><div id="pc"></div></section>
+    <section class="card" id="info"><h2>General information</h2><ul class="ann" id="gen"></ul></section>
+  </aside>
+</main>
+
+<div class="lower">
+  <div class="in">
+    <section id="classes"><h2>Missionaries from our ward</h2><ul class="cls" id="cls"></ul></section>
+    <section id="leaders"><h2>Ward leadership</h2><p class="verse" id="appt"></p><ul class="lead" id="lead"></ul></section>
+  </div>
+</div>
+<footer id="foot"></footer>
+
+<script>
+{
+/* ===== THIS WEEK — the only part that changes each Sunday ===== */
+const WEEK = {
+  ward: "South Point Ward",
+  stake: "Sacrament meeting program",
+  date: "2026-11-29",
+  time: "",
+  verse: "“Surely the Lord GOD will do nothing, but he revealeth his secret unto his servants the prophets.” — Amos 3:7",
+  program: [
+    {k:"Presiding", v:"Bishop Jerry Smedley"},
+    {k:"Conducting", v:"Brother James Cefalo"},
+    {k:"Prelude", v:"Cannon Browning"},
+    {k:"Chorister", v:"Amy Romrell"},
+    {k:"Accompanist", v:"Linda Wahlquist"},
+    {k:"Opening prayer", v:"To be announced"},
+    {k:"Opening hymn", hymn:"214", v:"I Heard the Bells on Christmas Day"},
+    {k:"Welcome", v:"Announcements and ward business"},
+    {k:"Sacrament hymn", hymn:"1206", v:"Were You There?"},
+    {divider:"Administration of the sacrament"},
+    {k:"Youth speaker", v:"Max Buehler"},
+    {k:"Speaker", v:"Brian Thomas"},
+    {k:"Musical number", v:"O Come, O Come, Emmanuel / What Child Is This", note:"Henry, Gigi, and Kara Johnson; accompanied by Linda Wahlquist"},
+    {k:"Speaker", v:"Trent Buehler"},
+    {k:"Closing hymn", hymn:"206", v:"Away in a Manger"},
+    {k:"Closing prayer", v:"To be announced"}
+  ],
+  announcements: [
+    {t:"Come, Follow Me: November 23–29", d:"“Seek the Lord, and Ye Shall Live.” Amos; Obadiah; Jonah."},
+    {t:"Save the date: Ward Christmas breakfast", d:"Saturday, December 12 at 10:00 a.m."},
+    {t:"2026 tithing declaration", d:"Contact the ward clerk to sign up for a time to meet with the bishop."},
+    {t:"RootsTech 2027", d:"Information and registration at rootstech.org.", href:"https://www.rootstech.org"},
+    {t:"JustServe volunteer opportunities", d:"America 250 service projects on justserve.org.", href:"https://www.justserve.org/content/america-250?lang=eng"}
+  ],
+  primary: [
+    {d:"2026-12-06", talk:"Arthur Johnson", scripture:"McKenna Boylan", prayer:"Benjamin Terry",
+      events:["Temple & priesthood preparation meeting for all youth turning 12 and their parents, 11:30 a.m. in the Young Women room"]},
+    {d:"2026-12-13", talk:"Perry Hansen", scripture:"Nellie Smith", prayer:"Benson Smith", events:[]}
+  ],
+  general: [
+    {t:"Stake temple recommend interviews", d:"Stake offices in the stake center, each Sunday 2:30–3:30 p.m. No appointment needed."},
+    {t:"Setting apart", d:"Members who have been sustained and need to be set apart are invited to the bishop’s office after the meeting block."},
+    {t:"Stream sacrament meeting", d:"youtube.com/@southpointwardstreaming5000", href:"https://www.youtube.com/@southpointwardstreaming5000/streams"}
+  ],
+  missionaries: [
+    {n:"Elder Chase Billat", m:"Chile Santiago"},
+    {n:"Elder Thomas Nickerson", m:"Tahiti Papeete Mission"},
+    {n:"Elder Tanner Fenton", m:"Germany Frankfurt Mission"},
+    {n:"Elder Scott Thomas", m:"Kentucky Louisville Mission"},
+    {n:"Elder Kingston Beck", m:"Kansas Wichita Mission"},
+    {n:"Sister Lucy Call", m:"Maryland Baltimore Mission"},
+    {n:"Sister Addison Berrett", m:"Dominican Republic Santiago Mission"},
+    {n:"Sister Callie Thomas", m:"California Carlsbad Mission"},
+    {n:"Sister Emarie Cefalo", m:"California Arcadia Mission"}
+  ],
+  appt: "For any appointment with a member of the bishopric, contact Daniel Beck, executive secretary. Phone numbers and emails for leaders and missionaries are in the Member Tools app.",
+  leaders: [
+    {r:"Bishop", n:"Jerry Smedley"},
+    {r:"First Counselor", n:"James Cefalo"},
+    {r:"Second Counselor", n:"Devin Romrell"},
+    {r:"Ward Clerk", n:"Ben Berrett"},
+    {r:"Executive Secretary", n:"Daniel Beck"},
+    {r:"Elders Quorum President", n:"Alex Hart"},
+    {r:"Relief Society President", n:"Toni Eddington"},
+    {r:"Young Women President", n:"Gina Berrett"},
+    {r:"Primary President", n:"Susi Daw"},
+    {r:"Sunday School President", n:"Lenora Wyler"},
+    {r:"Ward Mission Leader", n:"Robert Lynes"}
+  ],
+  note: "South Point Ward bulletin. Updated weekly; the link stays the same."
+};
+/* ===== end of weekly section ===== */
+
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $ = id => document.getElementById(id);
+const dt = iso => new Date(iso + "T12:00:00Z");
+const fmt = (iso, o) => dt(iso).toLocaleDateString("en-US", Object.assign({timeZone:"UTC"}, o));
+
+$("ward").textContent = WEEK.ward;
+$("stake").textContent = WEEK.stake;
+$("date").textContent = fmt(WEEK.date, {weekday:"long", month:"long", day:"numeric"});
+$("time").textContent = WEEK.time;
+$("verse").textContent = WEEK.verse;
+$("foot").textContent = WEEK.note;
+document.title = WEEK.ward + " Bulletin";
+
+$("prog").innerHTML = WEEK.program.map(p => p.divider
+  ? `<li class="div">${esc(p.divider)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</li>`
+  : `<li class="row"><span class="k">${esc(p.k)}</span><span class="v">${p.hymn
+      ? `<span class="hy"><span class="num">${esc(p.hymn)}</span><span>${esc(p.v)}</span></span>`
+      : esc(p.v)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</span></li>`).join("");
+
+const item = a => `<li><b>${a.href ? `<a href="${esc(a.href)}" style="color:var(--acc)">${esc(a.t)}</a>` : esc(a.t)}</b><p>${esc(a.d)}</p></li>`;
+$("ann").innerHTML = WEEK.announcements.map(item).join("");
+$("pc").innerHTML = WEEK.primary.map(w => `<div class="pcw"><h3>${esc(fmt(w.d,{month:"long",day:"numeric"}))}</h3><dl><dt>Talk</dt><dd>${esc(w.talk)}</dd><dt>Scripture</dt><dd>${esc(w.scripture)}</dd><dt>Prayer</dt><dd>${esc(w.prayer)}</dd></dl>${(w.events||[]).map(e => `<p>${esc(e)}</p>`).join("")}</div>`).join("");
+$("gen").innerHTML = WEEK.general.map(item).join("");
+$("cls").innerHTML = WEEK.missionaries.map(m => `<li><b>${esc(m.n)}</b><span>${esc(m.m)}</span></li>`).join("");
+$("appt").textContent = WEEK.appt;
+$("lead").innerHTML = WEEK.leaders.map(l => `<li><span>${esc(l.r)}</span><b>${esc(l.n)}</b></li>`).join("");
+
+/* ===== winter-dusk scene ===== */
+let s = 20261129;
+const rnd = () => (s = s * 16807 % 2147483647) / 2147483647;
+let pines = "";
+const spots = [80,210,350,450,780,920,1060,1150];
+const trees = spots.map(x => ({x, k: 0.7 + rnd() * 0.6, y: 222 + rnd() * 10}));
+/* swap the big tree at 210 with the small tree at 920 to balance the sides */
+[trees[1].k, trees[5].k] = [trees[5].k, trees[1].k];
+[trees[1].y, trees[5].y] = [trees[5].y, trees[1].y];
+for (const {x, k, y} of trees) {
+  pines += `<use href="#pine" transform="translate(${x} ${y.toFixed(1)}) scale(${k.toFixed(2)})"/>`;
+}
+let snow = "";
+for (let i = 0; i < 46; i++) {
+  const x = (rnd() * 1200).toFixed(0), y = (rnd() * 230).toFixed(0), r = (1 + rnd() * 1.8).toFixed(1);
+  const dur = (9 + rnd() * 10).toFixed(1), del = (-rnd() * 18).toFixed(1);
+  snow += `<circle class="flake" cx="${x}" cy="${y - 240}" r="${r}" fill="#fff" opacity=".8" style="animation-duration:${dur}s;animation-delay:${del}s"/>`;
+}
+$("scene").innerHTML = `
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4180"/><stop offset="1" stop-color="#c3879f"/></linearGradient>
+  <linearGradient id="snowg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f3fa"/><stop offset="1" stop-color="#d6d6ea"/></linearGradient>
+  <g id="pine">
+    <path d="M0 -78 L18 -40 L10 -40 L26 -10 L-26 -10 L-10 -40 L-18 -40 Z" fill="#2c4148"/>
+    <path d="M0 -78 L18 -40 L10 -40 L26 -10 L0 -10 Z" fill="#22343b"/>
+    <path d="M0 -78 L8 -62 L-8 -62 Z M-10 -40 L10 -40 L6 -34 L-6 -34 Z" fill="#eef0f8"/>
+    <rect x="-3" y="-10" width="6" height="10" fill="#3b2c2f"/>
+  </g>
+</defs>
+<circle cx="1010" cy="58" r="16" fill="#fbeef2" opacity=".9"/>
+<path d="M0 170 L120 118 L210 150 L330 92 L430 140 L520 110 L640 150 L760 96 L880 140 L990 104 L1100 146 L1200 120 L1200 260 L0 260Z" fill="#9b8fb9"/>
+<path d="M330 92 L352 104 L340 104 L330 112 L318 104 L308 106Z M760 96 L784 110 L770 108 L758 116 L748 108Z M990 104 L1010 116 L996 114 L986 120 L978 112Z" fill="#f1eef8"/>
+<path d="M0 200 L90 160 L200 190 L300 150 L420 196 L560 168 L700 196 L840 158 L960 192 L1080 164 L1200 194 L1200 260 L0 260Z" fill="#6f6898"/>
+<path d="M0 222 Q300 196 600 214 T1200 210 L1200 260 L0 260Z" fill="url(#snowg)"/>
+<g>
+  <ellipse cx="610" cy="226" rx="120" ry="7" fill="#c4c4dd"/>
+  <rect x="530" y="166" width="160" height="58" fill="#a35a4c"/>
+  <rect x="610" y="166" width="80" height="58" fill="#8b4b40"/>
+  <path d="M520 168 L610 136 L700 168Z" fill="#4a3b52"/>
+  <path d="M520 168 L610 136 L614 140 L530 170Z" fill="#f3f1f8"/>
+  <rect x="596" y="96" width="28" height="56" fill="#f2f0f5"/>
+  <rect x="610" y="96" width="14" height="56" fill="#d9d6e4"/>
+  <path d="M592 98 L610 40 L628 98Z" fill="#f7f6fa"/>
+  <path d="M610 40 L628 98 L610 98Z" fill="#dcd9e7"/>
+  <rect x="604" y="112" width="12" height="18" rx="6" fill="#ffd98a"/>
+  ${[548,576,644,672].map(x => `<rect x="${x}" y="180" width="12" height="26" rx="6" fill="#ffd98a"/>`).join("")}
+  <rect x="600" y="196" width="20" height="28" fill="#5a3a3a"/>
+  <circle cx="610" cy="207" r="6" fill="none" stroke="#2f6b3a" stroke-width="3.2"/>
+  <path d="M606 213 L610 211 L614 213 L613 217 L610 213.5 L607 217Z" fill="#d23a3a"/>
+</g>
+${pines}
+<path d="M0 240 Q400 228 800 240 T1200 236 L1200 260 L0 260Z" fill="#f4f3fa"/>
+${snow}`;
+}
+</script>
+</body>
+</html>
