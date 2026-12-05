@@ -53,6 +53,10 @@ aside{display:grid;gap:28px;align-content:start}
 .ann .feat ul{margin:6px 0 4px;padding-left:20px;color:var(--mute);font-size:16px;display:grid;gap:1px}
 .ann .feat ul li{list-style:disc}
 .ann .feat ul + p, .ann .feat p + p{margin-top:8px}
+.ann .feat .vq{display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);color:#1f2030;text-decoration:none}
+.ann .feat .vq img{width:132px;height:132px;flex:none;display:block}
+.ann .feat .vq span{font-size:15px;line-height:1.4;font-weight:600;color:#3a4180;text-decoration:underline}
+.ann .feat .ty{color:var(--ink);font-style:italic;margin-top:10px}
 .ann .feat .lt{color:var(--ink);font-weight:600;margin-top:8px}
 .pcw{padding:12px 0;border-top:1px solid var(--line)}
 .pcw:first-child{border-top:0;padding-top:0}
@@ -152,7 +156,9 @@ const WEEK = {
       d:"Our ward is putting together gift kits to bring warmth and comfort to adult patients battling cancer at the Teton Cancer Institute. Everyone is invited to donate items or funds.",
       listTitle:"Items needed (new only, please):",
       list:["Blanket","Beanie or stocking cap","Warm socks","Unscented lip balm","Journal or notebook","Activity book: sudoku, word search, crossword or adult coloring book"],
-      more:["Drop off items in the marked box outside the Relief Society room by Sunday, December 6.","To donate funds, Venmo Jill Owens, who is collecting for the Relief Society, and note it is for the South Point Service Project.","Thank you for helping share the light and love of Christ with patients in our community this season!"]},
+      more:["Drop off items in the marked box outside the Relief Society room by Sunday, December 6.","To donate funds, Venmo Jill Owens, who is collecting for the Relief Society, and note it is for the South Point Service Project."],
+      qr:"venmo-qr.svg", qrHref:"https://venmo.com/code?user_id=2694093725499392324&created=1794971273.286917", qrText:"Scan to Venmo Jill Owens, or on your phone tap here to open Venmo",
+      thanks:"Thank you for helping share the light and love of Christ with patients in our community this season!"},
     {t:"Come, Follow Me: November 30–December 6", d:"“He Delighteth in Mercy.” Micah; Nahum; Habakkuk; Zephaniah."},
     {t:"Save the date: Ward Christmas breakfast", d:"Saturday, December 12 at 10:00 a.m."},
     {t:"2026 tithing declaration", d:"Contact the ward clerk to sign up for a time to meet with the bishop."},
@@ -217,7 +223,7 @@ $("prog").innerHTML = WEEK.program.map(p => p.divider
       ? `<span class="hy"><span class="num">${esc(p.hymn)}</span><span>${esc(p.v)}</span></span>`
       : esc(p.v)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</span></li>`).join("");
 
-const item = a => `<li${a.feature ? ' class="feat"' : ''}><b>${a.href ? `<a href="${esc(a.href)}" style="color:var(--acc)">${esc(a.t)}</a>` : esc(a.t)}</b><p>${esc(a.d)}</p>${a.listTitle ? `<p class="lt">${esc(a.listTitle)}</p>` : ""}${a.list ? `<ul>${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(a.more||[]).map(x => `<p>${esc(x)}</p>`).join("")}</li>`;
+const item = a => `<li${a.feature ? ' class="feat"' : ''}><b>${a.href ? `<a href="${esc(a.href)}" style="color:var(--acc)">${esc(a.t)}</a>` : esc(a.t)}</b><p>${esc(a.d)}</p>${a.listTitle ? `<p class="lt">${esc(a.listTitle)}</p>` : ""}${a.list ? `<ul>${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(a.more||[]).map(x => `<p>${esc(x)}</p>`).join("")}${a.qr ? `<a class="vq" href="${esc(a.qrHref)}" target="_blank" rel="noopener"><img src="${esc(a.qr)}" alt="Venmo QR code for Jill Owens" width="132" height="132"><span>${esc(a.qrText)}</span></a>` : ""}${a.thanks ? `<p class="ty">${esc(a.thanks)}</p>` : ""}</li>`;
 $("ann").innerHTML = WEEK.announcements.map(item).join("");
 $("pc").innerHTML = WEEK.primary.map(w => `<div class="pcw"><h3>${esc(fmt(w.d,{month:"long",day:"numeric"}))}</h3><dl><dt>Talk</dt><dd>${esc(w.talk)}</dd><dt>Scripture</dt><dd>${esc(w.scripture)}</dd><dt>Prayer</dt><dd>${esc(w.prayer)}</dd></dl>${(w.events||[]).map(e => `<p>${esc(e)}</p>`).join("")}</div>`).join("");
 $("gen").innerHTML = WEEK.general.map(item).join("");
