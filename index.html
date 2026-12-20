@@ -132,39 +132,45 @@ footer{max-width:1100px;margin:0 auto;padding:20px max(5vw,16px) 36px;color:var(
 /* ===== THIS WEEK — the only part that changes each Sunday ===== */
 const WEEK = {
   ward: "South Point Ward",
-  stake: "Sacrament meeting program",
-  date: "2026-12-13",
+  stake: "Christmas sacrament meeting",
+  date: "2026-12-20",
   time: "",
-  verse: "“Sing and rejoice, O daughter of Zion: for, lo, I come, and I will dwell in the midst of thee, saith the LORD.” — Zechariah 2:10",
+  verse: "“For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.” — Isaiah 9:6",
   program: [
     {k:"Presiding", v:"Bishop Jerry Smedley"},
     {k:"Conducting", v:"Devin Romrell"},
-    {k:"Prelude", v:"Cannon Browning"},
+    {k:"Prelude", v:"Linda Wahlquist"},
+    {k:"Organist", v:"Linda Wahlquist"},
     {k:"Chorister", v:"Sarah Buehler"},
-    {k:"Accompanist", v:"Dwight Hansen"},
-    {k:"Opening prayer", v:"Leann Wallace"},
-    {k:"Opening hymn", hymn:"207", v:"It Came Upon the Midnight Clear"},
-    {k:"Welcome", v:"Announcements and ward business"},
-    {k:"Sacrament hymn", hymn:"171", v:"With Humble Heart"},
+    {k:"Opening hymn", hymn:"201", v:"Joy to the World", note:"Congregation; accompanied by Linda Wahlquist and Scott Wahlquist"},
+    {k:"Opening prayer", v:"Dexter Beck"},
+    {k:"Ward business", v:"Announcements and ward business"},
+    {k:"Sacrament hymn", hymn:"196", v:"Jesus, Once of Humble Birth"},
     {divider:"Administration of the sacrament"},
-    {k:"Youth speaker", v:"Philip Johnson"},
-    {k:"Speaker", v:"Tanner Fenton"},
-    {k:"Musical number", v:"Drew Smedley"},
-    {k:"Speaker", v:"Janalie Romrell"},
-    {k:"Closing hymn", hymn:"213", v:"The First Noel"},
-    {k:"Closing prayer", v:"Linda Wahlquist"}
+    {divider:"The Christmas Program", note:"Narrator: Mark Pentelute"},
+    {k:"Musical number", v:"His Endless Gift of Love", note:"Brother and Sister Forbush; accompanied by Rebecca Smedley"},
+    {k:"Musical number", v:"Go Tell It on the Mountain", note:"South Point Ward Primary; accompanied by Julia Terry"},
+    {k:"Musical number", v:"The Way to Bethlehem", note:"James Cefalo and Aliya Cefalo; accompanied by Jarom Cefalo"},
+    {k:"Congregational hymn", hymn:"209", v:"Hark! The Herald Angels Sing", note:"Accompanied by Linda Wahlquist and Scott Wahlquist"},
+    {k:"Musical number", v:"Still, Still, Still", note:"South Point Elders Quorum; accompanied by Linda Wahlquist"},
+    {k:"Congregational hymn", hymn:"204", v:"Silent Night", note:"Accompanied by Linda Wahlquist; Dennis Reese, trumpet"},
+    {k:"Closing remarks", v:"Bishop Jerry Smedley"},
+    {k:"Closing hymn", hymn:"202", v:"Oh, Come, All Ye Faithful", note:"Congregation; accompanied by Linda Wahlquist and Scott Wahlquist"},
+    {k:"Closing prayer", v:"LeNora Wyler"}
   ],
   announcements: [
-    {t:"Come, Follow Me: December 7–13", d:"“Holiness unto the Lord.” Haggai; Zechariah."},
-    {t:"12/20: One-hour church", d:"Sacrament meeting only. There are no second-hour classes."},
+    {feature:true, t:"A Christmas message from the bishopric",
+      d:"What a special time of year! During this Christmas season, we often commemorate the love we have for friends and family by giving gifts. We also commemorate the love our Heavenly Father showed to us when he gave us the greatest gift of all, the gift of his Son, Jesus Christ.",
+      more:["The Christ child, born in the most humble of circumstances in a manger in Bethlehem, truly brought the world a gospel of peace. Because Jesus Christ was born, lived, suffered, and died for us, we have the blessings of peace amid uncertainty, hope in times of trial, and forgiveness through repentance. Because of Jesus Christ, we have the promise of eternal life.","As we celebrate the Savior’s birth this Christmas season, let us remember the eternal significance of his birth. God sent his Son to earth to fulfill the eternal plan of salvation for his children. As we celebrate the birth of Jesus Christ, may the peace of Christ fill your homes and hearts."],
+      thanks:"With love and Christmas blessings, The Bishopric"},
+    {t:"Today: One-hour church", d:"Sacrament meeting only. There are no second-hour classes."},
+    {t:"Come, Follow Me: December 14–20", d:"“I Have Loved You, Saith the Lord.” Malachi."},
     {t:"Light the World Giving Machines", d:"At the Grand Teton Mall in Idaho Falls, December 15 through January 1.", href:"https://givingmachineeastidaho.org"},
     {t:"2026 tithing declaration: sign up here", d:"Tap the link above to choose a time to meet with the bishop, or contact the ward clerk.", href:"https://docs.google.com/spreadsheets/u/0/d/1nRichQYVWP15qTMIVpSPxuYsNhwu7D6l-8grdlKpfbY/htmlview"},
     {t:"RootsTech 2027", d:"Information and registration at rootstech.org.", href:"https://www.rootstech.org"},
     {t:"JustServe volunteer opportunities", d:"America 250 service projects on justserve.org.", href:"https://www.justserve.org/content/america-250?lang=eng"}
   ],
-  primary: [
-    {d:"2026-12-13", talk:"Perry Hansen", scripture:"Nellie Smith", prayer:"Benson Smith", events:[]}
-  ],
+  primary: [],
   general: [
     {t:"Stake temple recommend interviews", d:"Stake offices in the stake center, each Sunday 2:30–3:30 p.m. No appointment needed."},
     {t:"Setting apart", d:"Members who have been sustained and need to be set apart are invited to the bishop’s office after the meeting block."},
@@ -219,7 +225,8 @@ $("prog").innerHTML = WEEK.program.map(p => p.divider
 
 const item = a => `<li${a.feature ? ' class="feat"' : ''}><b>${a.href ? `<a href="${esc(a.href)}" style="color:var(--acc)">${esc(a.t)}</a>` : esc(a.t)}</b><p>${esc(a.d)}</p>${a.listTitle ? `<p class="lt">${esc(a.listTitle)}</p>` : ""}${a.list ? `<ul>${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(a.more||[]).map(x => `<p>${esc(x)}</p>`).join("")}${a.qr ? `<a class="vq" href="${esc(a.qrHref)}" target="_blank" rel="noopener"><img src="${esc(a.qr)}" alt="Venmo QR code for Jill Owens" width="132" height="132"><span>${esc(a.qrText)}</span></a>` : ""}${a.thanks ? `<p class="ty">${esc(a.thanks)}</p>` : ""}</li>`;
 $("ann").innerHTML = WEEK.announcements.map(item).join("");
-$("pc").innerHTML = WEEK.primary.map(w => `<div class="pcw"><h3>${esc(fmt(w.d,{month:"long",day:"numeric"}))}</h3><dl><dt>Talk</dt><dd>${esc(w.talk)}</dd><dt>Scripture</dt><dd>${esc(w.scripture)}</dd><dt>Prayer</dt><dd>${esc(w.prayer)}</dd></dl>${(w.events||[]).map(e => `<p>${esc(e)}</p>`).join("")}</div>`).join("");
+if (!WEEK.primary.length) { $("primary").remove(); document.querySelector('.nav a[href="#primary"]').remove(); }
+$("pc") && ($("pc").innerHTML = WEEK.primary.map(w => `<div class="pcw"><h3>${esc(fmt(w.d,{month:"long",day:"numeric"}))}</h3><dl><dt>Talk</dt><dd>${esc(w.talk)}</dd><dt>Scripture</dt><dd>${esc(w.scripture)}</dd><dt>Prayer</dt><dd>${esc(w.prayer)}</dd></dl>${(w.events||[]).map(e => `<p>${esc(e)}</p>`).join("")}</div>`).join(""));
 $("gen").innerHTML = WEEK.general.map(item).join("");
 $("cls").innerHTML = WEEK.missionaries.map(m => `<li><b>${esc(m.n)}</b><span>${esc(m.m)}</span></li>`).join("");
 $("appt").textContent = WEEK.appt;
