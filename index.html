@@ -56,6 +56,9 @@ aside{display:grid;gap:28px;align-content:start}
 .ann .feat .vq{display:flex;align-items:center;gap:14px;margin-top:10px;padding:10px;border-radius:10px;background:#fff;border:1px solid var(--line);color:#1f2030;text-decoration:none}
 .ann .feat .vq img{width:132px;height:132px;flex:none;display:block}
 .ann .feat .vq span{font-size:15px;line-height:1.4;font-weight:600;color:#3a4180;text-decoration:underline}
+.ann .feat .vqs{display:grid;gap:8px;margin-top:10px}
+.ann .feat .vqs .vq{margin-top:0}
+.ann .feat .vqs .vq img{width:120px;height:120px}
 .ann .feat .ty{color:var(--ink);font-style:italic;margin-top:10px}
 .ann .feat .lt{color:var(--ink);font-weight:600;margin-top:8px}
 .pcw{padding:12px 0;border-top:1px solid var(--line)}
@@ -154,6 +157,11 @@ const WEEK = {
     {k:"Closing prayer", v:"To be announced"}
   ],
   announcements: [
+    {feature:true, t:"Institute: an invitation from President Oaks",
+      d:"The stake presidency invites you to watch President Oaks’ invitation to attend institute and to register for classes at the Idaho Falls Institute.",
+      qrs:[{src:"qr-oaks-institute.svg", href:"https://www.churchofjesuschrist.org/study/video/institute-invitation/2026-02-president-oaks-institute-invitation-video?lang=eng", text:"Watch President Oaks’ institute invitation"},
+           {src:"qr-if-institute.svg", href:"https://myinstitute.churchofjesuschrist.org/institute/48092/classes", text:"Register for Idaho Falls Institute classes"}],
+      more:[]},
     {t:"Come, Follow Me: December 21–27", d:"“We Have Waited for Him, and He Will Save Us.” Christmas."},
     {t:"Light the World Giving Machines", d:"At the Grand Teton Mall in Idaho Falls, through January 1.", href:"https://givingmachineeastidaho.org"},
     {t:"2026 tithing declaration: sign up here", d:"Tap the link above to choose a time to meet with the bishop, or contact the ward clerk.", href:"https://docs.google.com/spreadsheets/u/0/d/1nRichQYVWP15qTMIVpSPxuYsNhwu7D6l-8grdlKpfbY/htmlview"},
@@ -216,7 +224,7 @@ $("prog").innerHTML = WEEK.program.map(p => p.divider
       ? `<span class="hy"><span class="num">${esc(p.hymn)}</span><span>${esc(p.v)}</span></span>`
       : esc(p.v)}${p.note ? `<small>${esc(p.note)}</small>` : ""}</span></li>`).join("");
 
-const item = a => `<li${a.feature ? ' class="feat"' : ''}><b>${a.href ? `<a href="${esc(a.href)}" style="color:var(--acc)">${esc(a.t)}</a>` : esc(a.t)}</b><p>${esc(a.d)}</p>${a.listTitle ? `<p class="lt">${esc(a.listTitle)}</p>` : ""}${a.list ? `<ul>${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(a.more||[]).map(x => `<p>${esc(x)}</p>`).join("")}${a.qr ? `<a class="vq" href="${esc(a.qrHref)}" target="_blank" rel="noopener"><img src="${esc(a.qr)}" alt="Venmo QR code for Jill Owens" width="132" height="132"><span>${esc(a.qrText)}</span></a>` : ""}${a.thanks ? `<p class="ty">${esc(a.thanks)}</p>` : ""}</li>`;
+const item = a => `<li${a.feature ? ' class="feat"' : ''}><b>${a.href ? `<a href="${esc(a.href)}" style="color:var(--acc)">${esc(a.t)}</a>` : esc(a.t)}</b><p>${esc(a.d)}</p>${a.listTitle ? `<p class="lt">${esc(a.listTitle)}</p>` : ""}${a.list ? `<ul>${a.list.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${(a.more||[]).map(x => `<p>${esc(x)}</p>`).join("")}${a.qr ? `<a class="vq" href="${esc(a.qrHref)}" target="_blank" rel="noopener"><img src="${esc(a.qr)}" alt="Venmo QR code for Jill Owens" width="132" height="132"><span>${esc(a.qrText)}</span></a>` : ""}${a.qrs ? `<div class="vqs">${a.qrs.map(q => `<a class="vq" href="${esc(q.href)}" target="_blank" rel="noopener"><img src="${esc(q.src)}" alt="QR code: ${esc(q.text)}" width="120" height="120"><span>${esc(q.text)}</span></a>`).join("")}</div>` : ""}${a.thanks ? `<p class="ty">${esc(a.thanks)}</p>` : ""}</li>`;
 $("ann").innerHTML = WEEK.announcements.map(item).join("");
 if (!WEEK.primary.length) { $("primary").remove(); document.querySelector('.nav a[href="#primary"]').remove(); }
 $("pc") && ($("pc").innerHTML = WEEK.primary.map(w => `<div class="pcw"><h3>${esc(fmt(w.d,{month:"long",day:"numeric"}))}</h3><dl><dt>Talk</dt><dd>${esc(w.talk)}</dd><dt>Scripture</dt><dd>${esc(w.scripture)}</dd><dt>Prayer</dt><dd>${esc(w.prayer)}</dd></dl>${(w.events||[]).map(e => `<p>${esc(e)}</p>`).join("")}</div>`).join(""));
